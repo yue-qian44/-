@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卢思羽｜牛顿物理探险 · 第四章互动预习</title>
+<style>
+
+:root{--ink:#20344e;--pale:#fff6e6;--sky:#ffe4c7;--blue:#76b7d1;--teal:#62c4ca;--coral:#f58f76;--lilac:#aaa0d8;--gold:#f6cb76;--muted:#68788b;--surface:rgba(255,253,249,.88)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:#f7eadd}
+body{background:radial-gradient(circle at 88% 6%,#ffcdac 0,#fff3df 31%,#e0eef1 74%,#dbedf1 100%) fixed;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+button:disabled{opacity:.4;cursor:not-allowed}
+#skywash{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(162deg,#ffeedb,#f7f4e9 55%,#dbf0ed)}
+#grain{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E")}
+.wrap{width:min(1210px,calc(100% - 36px));margin:auto}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 0 12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-symbol{background:var(--ink);width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px;box-shadow:3px 4px 0 #a3b4bf}
+.brand strong{font-size:18px;letter-spacing:1px}
+.brand small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.topmenu{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.chip{background:rgba(255,255,255,.66);border:1.5px solid #bdcfd6;border-radius:99px;padding:8px 12px;font-size:12px;color:var(--ink)}
+.chip strong{color:#ca6b62}
+nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:7px 0 14px;scrollbar-width:thin}
+.navbtn{flex:none;background:rgba(255,255,255,.6);border:1.5px solid rgba(32,52,78,.19);padding:11px 14px;border-radius:13px;color:var(--ink);font-size:13px;font-weight:700;transition:.24s}
+.navbtn:hover{transform:translateY(-2px);background:#fff7e9}
+.navbtn.active{color:white;background:var(--ink);border-color:var(--ink);box-shadow:0 5px 0 #8ca1b0}
+.shell{background:rgba(255,253,248,.62);border:2px solid rgba(32,52,78,.18);box-shadow:0 17px 42px rgba(46,68,91,.12);border-radius:24px;overflow:hidden;min-height:640px}
+.screen{display:none;opacity:0;transform:translateY(12px) scale(.992);min-height:634px}
+.screen.active{display:block;animation:arrive .44s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes arrive{to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{font-size:11px;letter-spacing:2.6px;font-weight:900;color:#9e6e7e}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(32px,4.6vw,61px);letter-spacing:-1.5px;line-height:1.14;margin:12px 0 16px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.22;margin:10px 0}
+h3{font-size:17px;margin:0 0 10px}
+.lead{font-size:15px;line-height:1.9;color:#54687c;max-width:620px}
+.hero{min-height:634px;display:grid;grid-template-columns:43% 57%;align-items:stretch}
+.hero-copy{padding:55px 38px 38px;z-index:1}
+.hero-copy p{max-width:470px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#f7e4db;border:1px solid #e9c3b3;border-radius:99px;padding:9px 13px;font-size:12px;color:#93555e;font-weight:800}
+.primary{border:2px solid var(--ink);color:white;background:var(--ink);padding:13px 18px;border-radius:12px;font-weight:800;box-shadow:0 4px 0 #96a8b0;transition:transform .18s,box-shadow .18s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #96a8b0}
+.secondary{border:1.5px solid #95b6c0;color:var(--ink);background:#fffaf4;padding:11px 15px;border-radius:12px;font-weight:750}
+.secondary:hover{background:#e9f5f6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{font-size:12px;color:#788697;margin-top:15px;line-height:1.6}
+.hero-scene{position:relative;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#ffe1c2,#fdf0d8 54%,#c6e4dc)}
+.scene-art{position:absolute;inset:0;width:100%;height:100%}
+.float-label{position:absolute;top:12%;left:13%;background:rgba(255,255,255,.8);border:1px solid #e1bca9;padding:10px 13px;border-radius:12px;transform:rotate(-5deg);font-size:12px;box-shadow:3px 5px 0 #c9d0ca}
+.hello{position:absolute;right:6%;top:23%;background:#fffaf2;border:1.5px solid var(--ink);border-radius:18px;padding:14px;max-width:195px;line-height:1.7;font-size:13px;box-shadow:4px 5px 0 #b6bdc7}
+.hello:after{content:"";position:absolute;bottom:-12px;left:28px;border-width:12px 11px 0 0;border-style:solid;border-color:var(--ink) transparent transparent}
+.char{position:absolute;bottom:8.5%;left:39%;width:210px;max-width:34%;height:auto;filter:drop-shadow(0 9px 3px rgba(46,68,91,.14));transform-origin:50% 100%;animation:idle 3s ease-in-out infinite;pointer-events:none}
+@keyframes idle{50%{transform:translateY(-3px) rotate(-1deg)}}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(290px,.9fr);gap:17px;padding:24px}
+.lesson-head{grid-column:1/-1;padding:3px 6px 0}
+.lesson-head p{margin:5px 0 0;color:var(--muted);line-height:1.7}
+.stage{background:#ecf7f4;border:1.5px solid #aac8cd;border-radius:20px;min-height:330px;position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:350px}
+.stage-note{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.88);border:1px solid #c9d6d8;border-radius:10px;font-size:12px;padding:7px 10px;max-width:75%}
+.panel{background:var(--surface);border:1.5px solid #d5dad9;border-radius:18px;padding:19px;min-width:0}
+.panel p{font-size:14px;color:#627387;line-height:1.78}
+.panel h3{color:#243b55}
+.formula{font-family:Georgia,"Times New Roman",serif;background:#eaf5f5;border-left:4px solid var(--teal);padding:12px 14px;margin:13px 0;font-weight:800;font-size:21px;letter-spacing:.3px;color:#225d74;border-radius:0 11px 11px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.stat{border:1px solid #d3e2e5;background:#fffdf9;border-radius:12px;padding:10px}
+.stat small{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.stat strong{font-size:21px;color:#285e78}
+.controls{display:grid;gap:11px;margin-top:13px}
+.control{background:#fdfaf5;border:1px solid #e3e2d9;border-radius:13px;padding:11px 12px}
+.control-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;gap:5px;margin-bottom:6px}
+.control-head output{font-variant-numeric:tabular-nums;color:#b66e64}
+input[type=range]{width:100%;accent-color:#e08075;cursor:pointer}
+.control-caption{font-size:11px;color:#87929b}
+.lower{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.info{background:#fffaf3;border:1px solid #e2dad4;border-radius:15px;padding:16px 18px;line-height:1.7;font-size:13px}
+.info b{display:block;font-size:15px;margin-bottom:6px;color:var(--ink)}
+.info p{margin:0;color:#65778b}
+.quiz-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{border:1px solid #a9cbd0;border-radius:9px;background:#fff;padding:9px 11px;color:var(--ink);font-size:12px;font-weight:750}
+.mini-btn.selected{background:#d7edee}
+.graph-wrap{border-radius:15px;padding:10px;background:#f2f8f6;border:1px solid #d3e5e8}
+.graph-wrap svg{width:100%;height:160px}
+.mc-list{display:grid;gap:10px}
+.choice{border:1.5px solid #cbd8de;background:#fff;border-radius:13px;text-align:left;padding:13px;font-weight:700;color:var(--ink)}
+.choice:hover{border-color:#659aaa;background:#f0f8f7}
+.choice.good{background:#e4f5e8;border-color:#8abfa0}
+.choice.bad{background:#fff0ec;border-color:#e3a29d}
+#quiz-explain{min-height:58px;font-size:14px;line-height:1.7;color:#456579}
+.library{padding:25px;display:grid;gap:16px}
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.libcard{background:rgba(255,255,255,.85);border:1px solid #d6dddd;border-radius:17px;padding:19px;min-height:176px;box-shadow:0 4px 0 #e0e7e6}
+.libcard .num{font:900 11px/1 Georgia;letter-spacing:2px;color:#c18279}
+.libcard .eq{font:800 23px/1.4 Georgia;color:#2c7e8a;margin:10px 0}
+.libcard p{font-size:13px;color:#627585;line-height:1.75}
+.footer{padding:18px 1px 31px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#758494}
+.footer span:last-child{white-space:nowrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,140px);border:1.5px solid var(--ink);background:#fffaf2;padding:12px 18px;border-radius:13px;z-index:40;box-shadow:4px 5px 0 #9fb9bd;transition:transform .28s;max-width:calc(100vw - 36px);font-size:13px}
+#toast.visible{transform:translate(-50%,0)}
+#stage-hero{transform-box:fill-box;transform-origin:center bottom}
+.bird{animation:fly 10s linear infinite}@keyframes fly{50%{transform:translateX(-15px) translateY(-7px)}}
+.waterline{animation:wave 5s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(12px)}}
+#book-progress{height:7px;background:#d9e4e6;border-radius:20px;overflow:hidden;max-width:420px;margin-top:20px}
+#book-progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--teal));transition:width .4s}
+#quiz-stars{font-size:21px;letter-spacing:4px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{padding:36px 24px 20px}.hero-scene{min-height:380px}.main-grid{grid-template-columns:1fr;padding:15px}.lesson-head{grid-column:1}.lower{grid-column:1}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage svg{height:320px}.shell{min-height:550px}.char{max-width:30%}}
+@media(max-width:580px){.wrap{width:calc(100% - 18px)}header{padding-top:12px}.brand strong{font-size:14px}.brand-symbol{width:37px;height:37px}.chip{font-size:10px}.navbtn{padding:10px}.hero-scene{min-height:320px}.char{width:128px;max-width:37%;left:36%;bottom:10%}.hello{top:10%;font-size:11px;right:3%;max-width:154px}.lower{grid-template-columns:1fr}.library-grid{grid-template-columns:1fr}.lesson-head h2{font-size:26px}.stage svg{height:260px}.panel{padding:14px}.footer{display:block;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+:root{--bottom-nav-height:75px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:contain}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{min-height:34px;touch-action:pan-x}
+.navbtn{white-space:nowrap}
+.screen{min-width:0}
+@media(max-width:700px){
+  body{padding:0;margin:0;background:#f6f0e6}
+  .wrap{width:100%;margin:0;min-height:100dvh;padding-bottom:calc(83px + env(safe-area-inset-bottom,0px))}
+  header{position:sticky;top:0;z-index:15;height:61px;padding:8px 13px;border-bottom:1px solid #d5dde0;background:rgba(255,248,237,.94);backdrop-filter:blur(18px)}
+  .brand{gap:9px}
+  .brand-symbol{width:34px;height:34px;border-radius:10px;box-shadow:none}
+  .brand strong{font-size:14px;white-space:nowrap}
+  .brand small{display:none}
+  .topmenu{gap:5px;justify-content:flex-end}
+  .topmenu .chip{padding:6px 8px;font-size:10px}
+  .topmenu>span:first-child{display:none}
+  #speed{width:44px!important}
+  #restart-scene{display:none}
+  nav#nav{position:fixed;z-index:24;left:0;right:0;bottom:0;display:flex;align-items:stretch;gap:5px;padding:7px 9px calc(8px + env(safe-area-inset-bottom,0px));height:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:rgba(255,250,243,.97);backdrop-filter:blur(17px);border-top:1px solid #cdd9db;box-shadow:0 -8px 30px rgba(28,49,69,.10)}
+  nav#nav::-webkit-scrollbar{display:none}
+  .navbtn{height:53px;flex:0 0 auto;min-width:84px;max-width:132px;display:grid;align-content:center;text-align:center;border-radius:13px;padding:7px 10px;font-size:11px;line-height:1.4;box-shadow:none!important}
+  .navbtn.active{transform:none;background:#29445c;border-color:#29445c}
+  .shell{min-height:calc(100dvh - 155px);border:0;box-shadow:none;border-radius:0;background:rgba(255,253,248,.75)}
+  .screen{min-height:0}
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero-copy{padding:27px 22px 16px}
+  .hero-copy h1{font-size:clamp(37px,10vw,52px);margin:13px 0 13px;line-height:1.18}
+  .hero-copy .eyebrow{margin-top:15px!important}
+  .lead{font-size:14px;line-height:1.75}
+  .hero-copy .actions{margin-top:16px}
+  .hero-scene{min-height:340px;height:42vh;max-height:420px}
+  .hello{top:12%;right:5%;max-width:152px}
+  .float-label{top:8%;left:5%}
+  .char{bottom:7.5%;left:38%;width:140px;max-width:40%}
+  .main-grid{display:flex;flex-direction:column;gap:13px;padding:14px 13px 24px}
+  .lesson-head{padding:3px 5px 0}
+  .lesson-head h2{font-size:26px;margin:7px 0 8px}
+  .lesson-head p{font-size:13px;line-height:1.65}
+  .stage{min-height:0;border-radius:17px}
+  .stage svg{height:auto;aspect-ratio:720/350;max-height:none}
+  .stage-note{font-size:10px;top:9px;left:9px;padding:5px 7px;max-width:78%}
+  .panel{padding:16px;border-radius:17px}
+  .panel h3{font-size:16px}
+  .panel p{font-size:13px;line-height:1.65;margin-bottom:10px}
+  .controls{gap:10px}
+  .control{padding:9px 11px}
+  .control-head{font-size:13px}
+  .stat{padding:10px}
+  .stat strong{font-size:19px}
+  .formula{font-size:21px;padding:10px 11px}
+  .actions{gap:7px}
+  .actions button{min-height:45px;flex-grow:1;font-size:13px}
+  #move-left,#move-right{flex-basis:calc(50% - 4px)}
+  #push,#arena-reset{flex-basis:calc(50% - 4px)}
+  .lower{display:grid;grid-template-columns:1fr;gap:11px}
+  .info{padding:14px}
+  .library{padding:21px 14px 28px}
+  .library h2{font-size:27px}
+  .library-grid{grid-template-columns:1fr;gap:10px}
+  .libcard{padding:16px;min-height:0}
+  .libcard .eq{font-size:22px}
+  .libcard p{margin-bottom:0}
+  #quiz-options .choice{min-height:51px}
+  .footer{display:none}
+  #toast{bottom:calc(85px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:375px){
+  .topmenu #speed-label{display:none}
+  .topmenu label.chip{padding:6px}
+  .navbtn{min-width:79px}
+  .hero-scene{height:37vh;min-height:300px}
+}
+</style>
+</head>
+<body>
+<div id="skywash"></div><div id="grain"></div>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="brand-symbol">✦</div><div><strong>牛顿物理探险社</strong><small>NEWTON QUEST · VOL.04</small></div></div>
+ <div class="topmenu"><span class="chip">卢思羽 · 预习限定篇</span><span class="chip">星章 <strong id="unlocked">0/4</strong></span>
+ <button class="chip" id="toggle-motion" title="暂停或继续模拟">⏸ 暂停</button>
+ <button class="chip" id="restart-scene" title="重置当前实验">↻ 重来</button>
+ <label class="chip" for="speed" style="display:flex;gap:5px;align-items:center">速度 <input id="speed" type="range" min=".5" max="2" step=".25" value="1" style="width:64px"><output id="speed-label">1×</output></label></div>
+</header>
+<nav id="nav" aria-label="课程导航">
+<button class="navbtn active" data-page="home">🏠 首页</button>
+<button class="navbtn" data-page="inertia">🚆 惯性</button>
+<button class="navbtn" data-page="lab">🛒 加速</button>
+<button class="navbtn" data-page="arena">📦 推箱</button>
+<button class="navbtn" data-page="slope">⛰️ 斜面</button>
+<button class="navbtn" data-page="library">📖 公式</button>
+<button class="navbtn" data-page="quiz">⭐ 闯关</button>
+</nav>
+<main class="shell">
+<section class="screen active" id="home">
+ <div class="hero">
+ <div class="hero-copy">
+  <div class="kicker">✧ 第四章 · 牛顿运动定律</div>
+  <div class="eyebrow" style="margin-top:22px">WELCOME TO NEWTON ACADEMY</div>
+  <h1>今天，让世界<br><span style="color:#d17c70">动起来！</span></h1>
+  <p class="lead">跟小澈一起进入物理学院，亲手探索惯性、加速度与力！</p>
+  <div class="actions"><button class="primary" data-jump="inertia">开始第一站 · 出发 ✦</button><button class="secondary" data-jump="library">先看公式卡片</button></div>
+  <p class="note">轻松探索 · 无需提交作业</p>
+  <div id="book-progress"><div></div></div>
+ </div>
+ <div class="hero-scene">
+  <svg class="scene-art" viewBox="0 0 700 590" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdfbd"/><stop offset=".72" stop-color="#fff4d8"/><stop offset="1" stop-color="#c6e7e3"/></linearGradient></defs>
+  <rect width="700" height="590" fill="url(#hsky)"/>
+  <circle cx="570" cy="122" r="69" fill="#f5c57f" opacity=".65"/><circle cx="570" cy="122" r="49" fill="#ffe8ad"/>
+  <g fill="#fff8e7" opacity=".86"><ellipse cx="140" cy="103" rx="74" ry="22"/><ellipse cx="185" cy="93" rx="55" ry="26"/><ellipse cx="455" cy="164" rx="71" ry="18"/></g>
+  <path d="M0 296Q155 218 282 272T700 260V590H0Z" fill="#c7d6d2"/>
+  <path d="M0 345Q178 270 335 312T700 291V590H0Z" fill="#9ebfc3"/>
+  <path d="M0 360Q220 343 365 356T700 345V590H0Z" fill="#92c9d0"/>
+  <path d="M0 414Q132 397 277 414T700 404" fill="none" stroke="#e7f3dc" stroke-width="7" class="waterline"/>
+  <path d="M0 478H700V590H0Z" fill="#eac6ab"/><path d="M0 476H700" stroke="#365b6b" stroke-width="5"/>
+  <path d="M0 510Q350 484 700 510V590H0" fill="#f2d4b5"/>
+  <g transform="translate(91 239)"><rect x="12" y="42" width="145" height="195" rx="6" fill="#f7edd8" stroke="#29465a" stroke-width="3"/><path d="M1 45L84 -13L166 45Z" fill="#a99ace" stroke="#29465a" stroke-width="3"/><rect x="61" y="117" width="50" height="120" rx="25" fill="#7ec8c8" stroke="#29465a" stroke-width="3"/><rect x="38" y="65" width="35" height="43" fill="#ffddaa" stroke="#29465a" stroke-width="2"/><rect x="95" y="65" width="35" height="43" fill="#ffddaa" stroke="#29465a" stroke-width="2"/><path d="M28 27H140" stroke="#e57f75" stroke-width="5"/></g>
+  <g transform="translate(530 227)"><rect x="22" y="55" width="44" height="165" fill="#fbf0d4" stroke="#29465a" stroke-width="3"/><path d="M11 59H77L66 22H21Z" fill="#f28d75" stroke="#29465a" stroke-width="3"/><rect x="29" y="42" width="32" height="25" fill="#fff7ba" stroke="#29465a" stroke-width="3"/><path d="M18 220H72" stroke="#29465a" stroke-width="4"/></g>
+  <g class="bird" fill="none" stroke="#59788d" stroke-width="3" stroke-linecap="round"><path d="M405 98q13-11 25 0q11-11 22-2"/><path d="M466 74q8-7 16 0q8-7 17 0"/></g>
+  <g fill="#688d8b"><path d="M19 573q15-44 19 0q2-46 20-28q-10 12-9 28"/><path d="M654 582q9-35 16-13q13-42 20-16v29"/></g>
+  </svg>
+  <div class="float-label">潮汐学院 · 16:20</div>
+  <div class="hello">你好，我是小澈！<br>点击探索，物理会变得看得见 ✨</div>
+  
+  <svg class="char" viewBox="0 0 220 365" aria-label="二次元学院探险者小澈">
+   <ellipse cx="112" cy="350" rx="65" ry="10" fill="#30495c" opacity=".16"/>
+   <path d="M79 269L62 339q8 17 25 8l30-76M130 269l28 69q-3 14-21 9l-30-74" fill="#667d9a" stroke="#20344e" stroke-width="3"/>
+   <path d="M60 337q-16 7-12 17h47q7-6-7-17ZM139 337q0 17 11 17h39q2-10-24-17Z" fill="#f4c78d" stroke="#20344e" stroke-width="3"/>
+   <path d="M66 187Q52 229 65 284q58 32 103-5l-20-86Z" fill="#86b9cd" stroke="#20344e" stroke-width="3"/>
+   <path d="M82 199l-9 78q32 11 70 0l-10-76" fill="#a5d3d8" opacity=".8"/>
+   <path d="M66 199q-34 13-38 64l13 14q10-3 19-12l24-48M150 200q36 6 43 53l-16 17-18-15-22-45" fill="#83afc3" stroke="#20344e" stroke-width="3"/>
+   <path d="M38 258l-12 19q3 12 17 11l18-23M173 261l18 18q16-1 17-13l-18-18" fill="#ffe1c3" stroke="#20344e" stroke-width="2.4"/>
+   <path d="M93 176l-3 31 25 17 22-18-5-31" fill="#f7cdae" stroke="#20344e" stroke-width="2.5"/>
+   <path d="M52 87q-25 90 18 108l-3-79M166 90q28 90-5 111l-11-76" fill="#596c9b" stroke="#20344e" stroke-width="3"/>
+   <path d="M60 92Q45 35 91 27q20-22 52-7q37 10 30 84l-19 57-77 2Z" fill="#4d648e" stroke="#20344e" stroke-width="3"/>
+   <path d="M68 92Q63 60 94 54q35-24 60 14l-4 73q-9 45-39 50-35-10-43-55Z" fill="#ffe1c6" stroke="#20344e" stroke-width="3"/>
+   <path d="M61 83q-7-47 37-57q26-15 56 13l17 51q-19-2-34-25-21 24-61 29l-6 34Z" fill="#506997" stroke="#20344e" stroke-width="3"/>
+   <path d="M72 85q19-9 40-28M100 82q19-10 32-25M125 74q17 7 29 20" stroke="#7891b6" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="80" cy="124" rx="8" ry="15" fill="white"/><ellipse cx="138" cy="124" rx="8" ry="15" fill="white"/>
+   <ellipse cx="82" cy="126" rx="5" ry="10" fill="#3d6281"/><ellipse cx="138" cy="126" rx="5" ry="10" fill="#3d6281"/>
+   <circle cx="83" cy="121" r="2.5" fill="white"/><circle cx="139" cy="121" r="2.5" fill="white"/>
+   <path d="M103 155q8 8 16 0" stroke="#af7374" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+   <ellipse cx="71" cy="145" rx="11" ry="5" fill="#f4a9a6" opacity=".63"/><ellipse cx="149" cy="145" rx="11" ry="5" fill="#f4a9a6" opacity=".63"/>
+   <path d="M91 183q29 24 59 3l10 27-50 14-37-26Z" fill="#ef9077" stroke="#20344e" stroke-width="3"/>
+   <path d="M116 211q48 5 63 34l-18 10-48-28" fill="#f5aa85" stroke="#20344e" stroke-width="2.8"/>
+   <path d="M92 230h35" stroke="#3f6680" stroke-width="3"/><circle cx="108" cy="245" r="5" fill="#f5c97d"/>
+  </svg>
+ </div>
+ </div>
+</section>
+
+
+<section class="screen" id="inertia">
+<div class="main-grid">
+ <div class="lesson-head"><div class="eyebrow">CHAPTER 01 · 牛顿第一定律</div><h2>惯性列车 · 刹车时谁在向前冲？</h2><p>点击刹车，观察乘客的运动。</p></div>
+ <div class="stage">
+ <div class="stage-note" id="bus-status">列车匀速行驶中</div>
+ <svg viewBox="0 0 720 350" aria-label="行驶中的列车和站立的小澈">
+ <defs><linearGradient id="train-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#d5edf0"/></linearGradient></defs>
+ <rect width="720" height="350" fill="url(#train-sky)"/><circle cx="600" cy="60" r="39" fill="#f9d48d"/>
+ <path d="M0 230q140-63 305-8t415-15V350H0" fill="#a8d0cc"/>
+ <g id="passing"><path d="M15 208h130m50 0h140m64 0h160m43 0h90" stroke="#638e91" stroke-width="5" stroke-linecap="round"/></g>
+ <path d="M0 304H720" stroke="#36566e" stroke-width="7"/><path d="M0 319H720" stroke="#98c3c3" stroke-width="7"/>
+ <g id="bus" transform="translate(0 0)">
+ <rect x="117" y="128" width="490" height="155" rx="33" fill="#f5e5ce" stroke="#20344e" stroke-width="5"/>
+ <path d="M134 183v-20q0-16 20-16h410q17 0 17 17v34H134Z" fill="#a5d7db" stroke="#20344e" stroke-width="3"/>
+ <path d="M225 148v59M420 148v59M557 148v59" stroke="#35566c" stroke-width="4"/>
+ <rect x="141" y="219" width="436" height="40" fill="#ed9f83" rx="8"/>
+ <circle cx="226" cy="286" r="30" fill="#40546e" stroke="#20344e" stroke-width="3"/><circle cx="226" cy="286" r="13" fill="#d8dfe1"/>
+ <circle cx="495" cy="286" r="30" fill="#40546e" stroke="#20344e" stroke-width="3"/><circle cx="495" cy="286" r="13" fill="#d8dfe1"/>
+ <g id="passenger" transform="translate(345 194) rotate(0)">
+ <ellipse cx="0" cy="42" rx="33" ry="5" fill="#243b56" opacity=".15"/>
+ <path d="M-9 9l-15 33h14l14-26M10 9l3 33h15L22 9" fill="#596d92" stroke="#20344e" stroke-width="2"/>
+ <path d="M-22-40q20-15 43 0l7 56h-54Z" fill="#8cc5cd" stroke="#20344e" stroke-width="2"/>
+ <path d="M-13-80q-34-36-11-47q16-25 51-5q12 13 11 49l-12 14-39-2Z" fill="#576d9c" stroke="#20344e" stroke-width="2"/>
+ <ellipse cx="0" cy="-87" rx="24" ry="29" fill="#f9d7bb" stroke="#20344e" stroke-width="2"/>
+ <path d="M-24-95q-9-43 19-44q34-16 37 32-23-12-35-30-8 23-21 22" fill="#546b9d"/>
+ <circle cx="-7" cy="-86" r="2.5" fill="#20344e"/><circle cx="10" cy="-86" r="2.5" fill="#20344e"/>
+ <path d="M-5-76q6 4 12 0" fill="none" stroke="#c07e76" stroke-width="2"/>
+ <path d="M-18-49q22 12 38-1l-4 17h-33Z" fill="#f28d79"/>
+ </g></g>
+ </svg></div>
+ <aside class="panel">
+  <h3>操作台 · 列车控制</h3>
+  <p>列车减速时，乘客的身体倾向于保持原来的运动状态，所以相对车厢向前倾。</p>
+  <div class="stat-grid"><div class="stat"><small>列车速度</small><strong id="bus-v">14.0 m/s</strong></div><div class="stat"><small>乘客姿态</small><strong id="bus-lean">平稳</strong></div></div>
+  <div class="actions"><button class="primary" id="brake">紧急刹车！</button><button class="secondary" id="bus-reset">重新发车</button></div>
+  <div class="formula">ΣF = 0 ⇒ a = 0</div>
+  <p><b>牛顿第一定律：</b>在惯性参考系中，如果物体不受外力或合外力为零，它将保持静止或匀速直线运动。</p>
+  <p><b>注意：</b>惯性不是一种力；一切有质量的物体都有惯性，质量越大，惯性越大。</p>
+  <button class="secondary" id="badge-inertia">我理解“力改变运动状态”了 ✦</button>
+ </aside>
+ <div class="lower"><div class="info"><b>📎 易错辨析</b><p>“车还在跑，所以一定存在向前的合力”是错的。匀速直线运动时，合力可以为零。推动运动和维持运动是两回事。</p></div><div class="info"><b>✨ 再想一步</b><p>如果车在向右运动，却受向左的合力，车先减速；速度降到零之后，若合力继续向左，它又会向左加速。</p></div></div>
+</div></section>
+
+
+<section class="screen" id="lab">
+<div class="main-grid">
+ <div class="lesson-head"><div class="eyebrow">CHAPTER 02 · 探究加速度与力、质量的关系</div><h2>加速实验室 · 调整你的实验参数</h2><p>改变力和质量，看看加速度怎样变化。</p></div>
+ <div class="stage"><div class="stage-note">滑动调节实验参数</div>
+ <svg viewBox="0 0 720 350" aria-label="学院实验室与运动的小车">
+ <rect width="720" height="350" fill="#e6f4ef"/><path d="M0 0H720V195H0Z" fill="#fff2dc"/>
+ <rect x="56" y="40" width="163" height="126" rx="16" fill="#d6e9e8" stroke="#35566e" stroke-width="3"/>
+ <path d="M139 41V165M57 105H219" stroke="#8dbcc4" stroke-width="3"/>
+ <path d="M490 55h151v103H490" fill="#fffaf1" stroke="#35566e" stroke-width="3"/>
+ <text x="509" y="94" font-size="17" fill="#46647e" font-weight="700">a = F / m</text>
+ <text x="509" y="125" font-size="12" fill="#7b8f9c">Newton Lab</text>
+ <path d="M0 257H720V350H0Z" fill="#e5c9af"/><path d="M0 256H720" stroke="#35566e" stroke-width="5"/>
+ <rect x="58" y="223" width="595" height="38" rx="10" fill="#93bac0" stroke="#35566e" stroke-width="3"/>
+ <path d="M75 246H639" stroke="#f6f1df" stroke-width="3" stroke-dasharray="14 18"/>
+ <g id="lab-cart" transform="translate(80 210)">
+  <ellipse cx="75" cy="45" rx="80" ry="9" fill="#20344e" opacity=".14"/>
+  <path d="M13 2h115l13 25H0Z" fill="#f9a185" stroke="#20344e" stroke-width="3"/>
+  <rect x="27" y="-22" width="73" height="27" rx="7" fill="#ffe8b4" stroke="#20344e" stroke-width="3"/>
+  <circle cx="28" cy="30" r="15" fill="#496884" stroke="#20344e" stroke-width="3"/><circle cx="112" cy="30" r="15" fill="#496884" stroke="#20344e" stroke-width="3"/>
+ </g>
+ </svg></div>
+ <aside class="panel">
+  <h3>实验台 · 你来做研究员</h3>
+  <div class="controls">
+   <div class="control"><div class="control-head"><label for="force">合外力 F</label><output id="force-v">6 N</output></div><input id="force" type="range" min="0" max="20" step="1" value="6"/></div>
+   <div class="control"><div class="control-head"><label for="mass">质量 m</label><output id="mass-v">3 kg</output></div><input id="mass" type="range" min="1" max="10" step=".5" value="3"/></div>
+  </div>
+  <div class="stat-grid"><div class="stat"><small>加速度 a</small><strong id="lab-a">2.00 m/s²</strong></div><div class="stat"><small>3 秒后的速度（从静止）</small><strong id="lab-v">6.00 m/s</strong></div></div>
+  <div class="formula">a = F / m</div>
+  <p>F一定时，a与m成反比；m一定时，a与F成正比。合外力和加速度方向相同。</p>
+  <button class="secondary" id="badge-lab">我发现了两个正比关系 ✦</button>
+ </aside>
+ <div class="lower">
+  <div class="info"><b>实验怎么做？</b><p>实验A：固定m，改变F，绘制a-F图像；实验B：固定F，改变m，绘制a-1/m图像。理想情况下，这两幅图像都是过原点的直线。</p></div>
+  <div class="graph-wrap">
+  <div class="quiz-tabs"><button class="mini-btn selected" id="plot-force">a-F 图像</button><button class="mini-btn" id="plot-mass">a-1/m 图像</button></div>
+  <svg viewBox="0 0 400 160" id="lab-plot" role="img" aria-label="理想实验图像">
+  <path d="M45 10V128H381" stroke="#526f80" stroke-width="2" fill="none"/><g id="plot-grid" stroke="#d1e0df" stroke-dasharray="4 5"><path d="M45 40H381M45 73H381M45 103H381"/></g>
+  <path id="plot-line" d="" stroke="#e38c79" stroke-width="4" fill="none"/><circle id="plot-point" cx="45" cy="128" r="7" fill="#2a8e99" stroke="#fff" stroke-width="2"/>
+  <text x="20" y="19" font-size="13" fill="#35566e">a</text><text x="363" y="150" id="plot-x-label" font-size="13" fill="#35566e">F</text>
+  </svg></div>
+ </div>
+</div></section>
+
+
+<section class="screen" id="arena">
+<div class="main-grid">
+ <div class="lesson-head"><div class="eyebrow">CHAPTER 03 · 牛顿第二定律</div><h2>力量广场 · 操纵小澈推箱子</h2><p>移动小澈靠近箱子，点击推动，观察速度变化。</p></div>
+ <div class="stage"><div class="stage-note">靠近箱子，然后推动</div>
+ <svg viewBox="0 0 720 350" id="arena-svg" aria-label="小澈在学院石板广场上推箱子">
+ <rect width="720" height="350" fill="#f8e9d5"/><circle cx="589" cy="70" r="48" fill="#f7d08e" opacity=".8"/>
+ <path d="M0 203Q90 177 206 207T460 199T720 199V350H0" fill="#c2dbd5"/>
+ <path d="M0 257H720V350H0Z" fill="#e5c9ac"/><path d="M0 258H720" stroke="#3d6173" stroke-width="4"/>
+ <path d="M0 302H720M0 333H720" stroke="#d4b499" stroke-width="2"/>
+ <g id="arena-avatar" transform="translate(150 0)">
+ <ellipse cx="0" cy="260" rx="29" ry="6" fill="#233f58" opacity=".16"/>
+ <g id="avatar-bob">
+ <path d="M-11 218l-7 37h12l15-29M11 218l8 37h-12l-15-29" fill="#587998" stroke="#20344e" stroke-width="2"/>
+ <path d="M-24 244q-10 7-5 13h27l-3-11M13 246q0 12 7 12h25l-16-13" fill="#e8a87b" stroke="#20344e" stroke-width="2"/>
+ <path d="M-23 174q23-10 45 2l12 61q-39 14-65-2Z" fill="#83c1cb" stroke="#20344e" stroke-width="2"/>
+ <path d="M10 181q24 4 29 32l-8 7-18-28" fill="#77aebf" stroke="#20344e" stroke-width="2"/>
+ <path d="M-9 141l-1 28 19 13 12-13-4-28" fill="#f5cda9" stroke="#20344e" stroke-width="2"/>
+ <path d="M-30 101q-6-53 28-55 44-9 46 49l-10 52-52 4Z" fill="#586c9b" stroke="#20344e" stroke-width="2"/>
+ <ellipse cx="2" cy="110" rx="31" ry="39" fill="#ffe0c1" stroke="#20344e" stroke-width="2"/>
+ <path d="M-29 93q-6-55 33-51 36-4 39 53-25-11-36-27-9 19-36 25" fill="#506793" stroke="#20344e" stroke-width="2"/>
+ <circle cx="-9" cy="112" r="3" fill="#345b78"/><circle cx="15" cy="112" r="3" fill="#345b78"/>
+ <path d="M-5 126q8 6 15 0" stroke="#ba8079" stroke-width="2" fill="none"/>
+ <path d="M-18 166q21 19 46 0l11 20-52 4Z" fill="#ed977b" stroke="#20344e" stroke-width="2"/>
+ </g></g>
+ <g id="arena-box" transform="translate(366 0)">
+ <ellipse cx="5" cy="260" rx="47" ry="7" fill="#223b54" opacity=".17"/>
+ <rect x="-40" y="184" width="82" height="74" rx="6" fill="#f5c98d" stroke="#20344e" stroke-width="4"/>
+ <path d="M-40 205H42M-12 185V258" stroke="#d89b74" stroke-width="5"/>
+ <circle cx="3" cy="224" r="11" fill="#fff2cf" stroke="#20344e" stroke-width="2"/>
+ <text x="-2" y="230" font-size="15" font-weight="900" fill="#567989">F</text>
+ </g>
+ </svg></div>
+ <aside class="panel">
+  <h3>小澈的控制面板</h3>
+  <div class="controls">
+   <div class="control"><div class="control-head"><label for="arena-force">推力 F</label><output id="arena-force-v">18 N</output></div><input id="arena-force" type="range" min="0" max="45" step="1" value="18"></div>
+   <div class="control"><div class="control-head"><label for="arena-mass">箱子质量 m</label><output id="arena-mass-v">4 kg</output></div><input id="arena-mass" type="range" min="1" max="12" step=".5" value="4"></div>
+   <div class="control"><div class="control-head"><label for="arena-mu">摩擦因数 μ</label><output id="arena-mu-v">0.20</output></div><input id="arena-mu" type="range" min="0" max=".8" step=".05" value=".2"></div>
+  </div>
+  <div class="stat-grid"><div class="stat"><small>摩擦力 μmg</small><strong id="arena-friction">8.0 N</strong></div><div class="stat"><small>箱子加速度</small><strong id="arena-a">2.50 m/s²</strong></div><div class="stat"><small>速度</small><strong id="arena-v">0.0 m/s</strong></div><div class="stat"><small>状态</small><strong id="arena-status">准备</strong></div></div>
+  <div class="actions">
+   <button class="secondary" id="move-left">← 小澈左移</button><button class="secondary" id="move-right">小澈右移 →</button>
+   <button class="primary" id="push">持续推动</button><button class="secondary" id="arena-reset">重置</button>
+  </div>
+  <div class="formula">ΣF = ma</div>
+  <p>滑动时：<b>ma=F−μmg</b>。推力不够克服最大静摩擦时，箱子保持静止。</p>
+  <button class="secondary" id="badge-arena">我学会先求合力了 ✦</button>
+ </aside>
+ <div class="lower"><div class="info"><b>三个公式接力</b><p>先算重力 G=mg；再根据模型算摩擦力 f=μN；最后将所有沿运动方向的力合成，代入 F合=ma。</p></div><div class="info"><b>方向很重要</b><p>加速度方向始终跟合力相同，却不一定跟速度方向相同。向右运动时受到向左的合力，最初是减速，不是立刻往左运动。</p></div></div>
+</div></section>
+
+
+<section class="screen" id="slope">
+<div class="main-grid">
+ <div class="lesson-head"><div class="eyebrow">BONUS CHAPTER · 第三章 × 第四章</div><h2>斜坡挑战 · 让物块沿斜面滑下</h2><p>调整倾角和摩擦，看看物块何时滑下。</p></div>
+ <div class="stage"><div class="stage-note">调整参数后释放物块</div>
+ <svg id="slope-svg" viewBox="0 0 720 350" aria-label="可调节倾角的斜面与木箱">
+ <rect width="720" height="350" fill="#fff0db"/><circle cx="594" cy="67" r="44" fill="#f5d08f"/>
+ <path d="M0 217q109-70 220-17t239-5t261 0V350H0" fill="#c6d9d3"/>
+ <path d="M0 298H720V350H0Z" fill="#ead1b2"/><path d="M0 300H720" stroke="#395a70" stroke-width="3"/>
+ <g id="ramp-rotate" transform="translate(160 285) rotate(-26)">
+  <rect x="0" y="-22" width="405" height="22" rx="3" fill="#8ab9bf" stroke="#20344e" stroke-width="3"/>
+  <path d="M0 0L405 0L405 16L0 16" fill="#b9d4ca" stroke="#20344e" stroke-width="2"/>
+  <path d="M0-12H405" stroke="#e1f1e6" stroke-width="3" stroke-dasharray="10 17"/>
+  <g id="slope-block" transform="translate(300 -21)">
+    <ellipse cx="0" cy="-2" rx="30" ry="5" fill="#2c4d5a" opacity=".18"/>
+    <rect x="-30" y="-51" width="61" height="51" rx="5" fill="#f4c38e" stroke="#20344e" stroke-width="3"/>
+    <path d="M-5-50V0" stroke="#dc9e7b" stroke-width="5"/>
+    <circle cx="10" cy="-31" r="8" fill="#fff5d8" stroke="#20344e" stroke-width="2"/>
+  </g>
+ </g>
+ <text x="61" y="282" font-size="13" fill="#507589">物块沿面下滑方向 ←</text>
+ </svg></div>
+ <aside class="panel">
+  <h3>斜坡观测台</h3>
+  <div class="controls">
+   <div class="control"><div class="control-head"><label for="theta">倾角 θ</label><output id="theta-v">26°</output></div><input id="theta" type="range" min="10" max="48" step="1" value="26"></div>
+   <div class="control"><div class="control-head"><label for="slope-mu">摩擦因数 μ</label><output id="slope-mu-v">0.20</output></div><input id="slope-mu" type="range" min="0" max=".8" step=".05" value=".2"></div>
+  </div>
+  <div class="stat-grid"><div class="stat"><small>重力沿斜面分量</small><strong id="slope-parallel">17.5 N</strong></div><div class="stat"><small>支持力 N</small><strong id="slope-normal">36.0 N</strong></div><div class="stat"><small>加速度</small><strong id="slope-a">2.59 m/s²</strong></div><div class="stat"><small>运动判断</small><strong id="slope-status">可下滑</strong></div></div>
+  <div class="actions"><button class="primary" id="slope-drop">释放物块</button><button class="secondary" id="slope-reset">放回坡顶</button></div>
+  <div class="formula">a = g(sinθ − μcosθ)</div>
+  <p>物块下滑时适用；静止时要先检查最大静摩擦力。</p>
+  <button class="secondary" id="badge-slope">我会判断斜面是否下滑了 ✦</button>
+ </aside>
+ <div class="lower"><div class="info"><b>第三章知识回顾</b><p>沿斜面重力分量 mg sinθ，垂直斜面重力分量 mg cosθ；在没有其他法向力时支持力 N=mg cosθ。</p></div><div class="info"><b>第四章新增能力</b><p>第三章先把受力图和分力分析清楚；第四章再用合力求加速度，结合 v=v₀+at 与 x=v₀t+½at² 求运动。</p></div></div>
+</div></section>
+
+
+<section class="screen" id="library">
+<div class="library">
+ <div class="eyebrow">FORMULA FIELD GUIDE · 随用随查</div><h2>小澈的公式收藏册</h2><p class="lead">需要公式时，来这里查一查。</p>
+ <div class="library-grid">
+ <div class="libcard"><div class="num">01 · 第一定律</div><h3>平衡与匀速</h3><div class="eq">ΣF = 0 ⇒ a = 0</div><p>合力为零，物体可以静止，也可以匀速直线运动；加速度为零不代表速度为零。</p></div>
+ <div class="libcard"><div class="num">02 · 第二定律</div><h3>合力驱动加速度</h3><div class="eq">ΣF = ma</div><p>合外力是物体受到的所有力的矢量和，加速度方向与合外力相同。</p></div>
+ <div class="libcard"><div class="num">03 · 实验规律</div><h3>控制变量</h3><div class="eq">a ∝ F / m</div><p>m一定：a∝F；F一定：a∝1/m。a-F与a-1/m理想图像过原点。</p></div>
+ <div class="libcard"><div class="num">04 · 第三章回顾</div><h3>重力</h3><div class="eq">G = mg</div><p>方向始终竖直向下；在地球表面附近的普通题目中常取 g=10 m/s²。</p></div>
+ <div class="libcard"><div class="num">05 · 第三章回顾</div><h3>摩擦力</h3><div class="eq">fₖ = μₖN</div><p>滑动摩擦力大小的常用模型；静摩擦力由平衡需要决定，并受最大值限制。</p></div>
+ <div class="libcard"><div class="num">06 · 重力的分解</div><h3>斜面模型</h3><div class="eq">mg sinθ, mg cosθ</div><p>分别对应沿斜面向下、垂直斜面向内的重力分量。</p></div>
+ <div class="libcard"><div class="num">07 · 第二章回顾</div><h3>速度与时间</h3><div class="eq">v = v₀ + at</div><p>适用于加速度恒定的直线运动；先选正方向，再处理正负号。</p></div>
+ <div class="libcard"><div class="num">08 · 第二章回顾</div><h3>位移与时间</h3><div class="eq">x = v₀t + ½at²</div><p>适用于加速度恒定的直线运动；x是位移，不一定是路程。</p></div>
+ <div class="libcard"><div class="num">09 · 第二章回顾</div><h3>速度与位移</h3><div class="eq">v² − v₀² = 2ax</div><p>当题目没有给出时间，而初末速度和位移已知时非常好用。</p></div>
+ </div>
+ <div class="info"><b>牛顿方法四步走</b><p>①选定研究对象 → ②画出真实受力 → ③正交分解求合力 → ④代入 ΣF=ma，再把求得的 a 带入运动学公式。下节课我们会在真实题目中练习。</p></div>
+</div>
+</section>
+
+
+<section class="screen" id="quiz">
+<div class="main-grid">
+<div class="lesson-head"><div class="eyebrow">FINAL SCENE · 小澈的轻松问答</div><h2>不要考试，只是小游戏 🌸</h2><p>5道趣味选择题，点击即可查看解析。</p></div>
+<div class="stage" style="background:linear-gradient(150deg,#fff0d9,#e0f2f0);padding:28px;min-height:350px">
+<div style="font-size:12px;letter-spacing:2px;color:#8f6a72">QUIZ EPISODE</div>
+<h2 id="quiz-question" style="margin-top:23px;max-width:640px"></h2>
+<div id="quiz-options" class="mc-list" role="group" aria-label="选择答案"></div>
+</div>
+<aside class="panel">
+ <h3>旅行纪念章</h3>
+ <div id="quiz-stars">☆☆☆☆☆</div>
+ <p id="quiz-progress">第1题 / 共5题</p>
+ <div class="formula" style="font-size:16px">思考比选对更重要 ✧</div>
+ <p id="quiz-explain" aria-live="polite">选择你认为正确的答案吧！</p>
+ <div class="actions"><button class="primary" id="quiz-next" disabled>下一题 →</button><button class="secondary" id="quiz-again">从头再玩</button></div>
+ <p style="font-size:12px;color:#8e99a4;margin-top:23px">答错也能看到解析。</p>
+</aside>
+<div class="lower"><div class="info"><b>完成后可以做什么？</b><p>再回到任何一关重新改变参数，或者打开公式收藏册。没有必须完成的任务。</p></div><div class="info"><b>偷偷告诉你</b><p>前三节重点都在这里。</p></div></div>
+</div>
+</section>
+</main>
+<div class="footer"><span>卢思羽 · 第四章物理探险</span><span>牛顿运动定律</span></div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const state={page:'home',time:0,unlocks:new Set(),reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches,paused:false,
+ bus:{v:14,braking:false,elapsed:0,lean:0},lab:{x:0,v:0},arena:{hero:150,box:366,v:0,pushing:false,dir:0},
+ slope:{pos:300,v:0,moving:false},plotMode:'F',quizIndex:0,quizAnswered:false,quizCorrect:0};
+const navBtns=[...document.querySelectorAll('.navbtn')];
+$('toggle-motion').onclick=()=>{state.paused=!state.paused;$('toggle-motion').textContent=state.paused?'▶ 继续':'⏸ 暂停';toast(state.paused?'模拟已暂停':'模拟继续');};
+$('speed').oninput=()=>{$('speed-label').textContent=Number($('speed').value).toFixed(2).replace(/\.00$/,'')+'×'};
+$('restart-scene').onclick=()=>{
+  const page=state.page;
+  if(page==='inertia')$('bus-reset').click();
+  else if(page==='arena')$('arena-reset').click();
+  else if(page==='slope')$('slope-reset').click();
+  else if(page==='lab'){state.lab={x:0,v:0};}
+  else if(page==='quiz')$('quiz-again').click();
+  else toast('选择一个实验关卡再点重来吧');
+  if(state.paused){state.paused=false;$('toggle-motion').textContent='⏸ 暂停';}
+};
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible'),2600)}
+function go(page){state.page=page;document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===page));
+ navBtns.forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:state.reduced?'auto':'smooth'});if(page==='lab')drawPlot();}
+navBtns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
+function unlock(name){state.unlocks.add(name);$('unlocked').textContent=state.unlocks.size+'/4';$('book-progress').firstElementChild.style.width=(state.unlocks.size/4*100)+'%';toast('✦ 星章已收集！无需提交，继续自由探索。')}
+$('badge-inertia').onclick=()=>unlock('inertia');$('badge-lab').onclick=()=>unlock('lab');
+$('badge-arena').onclick=()=>unlock('arena');$('badge-slope').onclick=()=>unlock('slope');
+
+// Scene 1: inertial passenger relative to a decelerating train; visual tilt is illustrative.
+$('brake').onclick=()=>{if(state.bus.braking||state.bus.v===0)return;state.bus.braking=true;state.bus.elapsed=0;unlock('inertia');};
+$('bus-reset').onclick=()=>{state.bus={v:14,braking:false,elapsed:0,lean:0};$('bus-status').textContent='列车匀速行驶中';};
+
+const n=v=>Number(v);
+function fv(el){return n($(el).value)}
+function setText(id,value){$(id).textContent=value}
+function updateLab(){
+ const F=fv('force'),m=fv('mass'),a=F/m;
+ setText('force-v',F.toFixed(0)+' N');setText('mass-v',m.toFixed(1)+' kg');
+ setText('lab-a',a.toFixed(2)+' m/s²');setText('lab-v',(a*3).toFixed(2)+' m/s');
+ drawPlot();
+}
+$('force').oninput=updateLab;$('mass').oninput=updateLab;
+$('plot-force').onclick=()=>{state.plotMode='F';$('plot-force').classList.add('selected');$('plot-mass').classList.remove('selected');drawPlot();};
+$('plot-mass').onclick=()=>{state.plotMode='m';$('plot-mass').classList.add('selected');$('plot-force').classList.remove('selected');drawPlot();};
+function drawPlot(){
+ const f=fv('force'),m=fv('mass');
+ const maxF=20,minM=1,maxInv=1,maxA=20;
+ // a-F: fix mass as selected, a-F slope is 1/m; a-(1/m): fix force as selected.
+ const toXY=(x,a)=>[45+330*x,128-109*Math.min(1,a/maxA)];
+ let maxX=state.plotMode==='F'?maxF:1;
+ let getA=x=>state.plotMode==='F'?x/m:f*x;
+ const pts=[];for(let i=0;i<=50;i++){let val=maxX*i/50,xy=toXY(i/50,getA(val));pts.push((i?'L':'M')+xy[0].toFixed(1)+' '+xy[1].toFixed(1));}
+ $('plot-line').setAttribute('d',pts.join(' '));
+ const px=state.plotMode==='F'?f/maxF:1/m;
+ const py=state.plotMode==='F'?f/m:f/m;
+ const xy=toXY(px,py);
+ $('plot-point').setAttribute('cx',xy[0]);$('plot-point').setAttribute('cy',xy[1]);
+ $('plot-x-label').textContent=state.plotMode==='F'?'F':'1/m';
+}
+updateLab();
+
+// Arena: character is controlled by arrows/buttons. For the contact position, x_hero+? reaches the left face of x_box.
+// physics is a simplified horizontal friction law; v updates only when push is on and hero is close.
+function arenaValues(){
+ const F=fv('arena-force'),m=fv('arena-mass'),mu=fv('arena-mu');
+ const friction=mu*m*10,a=(F>friction)?(F-friction)/m:0;
+ setText('arena-force-v',F.toFixed(0)+' N');setText('arena-mass-v',m.toFixed(1)+' kg');
+ setText('arena-mu-v',mu.toFixed(2));setText('arena-friction',friction.toFixed(1)+' N');setText('arena-a',a.toFixed(2)+' m/s²');
+ return {F,m,mu,friction,a};
+}
+['arena-force','arena-mass','arena-mu'].forEach(id=>$(id).oninput=()=>{arenaValues();state.arena.v=0;});
+$('move-left').onclick=()=>moveHero(-28);$('move-right').onclick=()=>moveHero(28);
+function moveHero(dx){let A=state.arena;A.hero=Math.min(630,Math.max(40,A.hero+dx));updateArenaTransforms();}
+let held={left:false,right:false};let pointerHeld=false;
+function attachHold(id,dir){
+ const e=$(id);
+ e.addEventListener('pointerdown',ev=>{ev.preventDefault();held[dir]=true;e.setPointerCapture?.(ev.pointerId)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(type=>e.addEventListener(type,()=>held[dir]=false));
+}
+attachHold('move-left','left');attachHold('move-right','right');
+const pushBtn=$('push');pushBtn.onclick=()=>{state.arena.pushing=!state.arena.pushing;pushBtn.textContent=state.arena.pushing?'停止推动':'持续推动';if(state.arena.pushing)unlock('arena')};
+$('arena-reset').onclick=()=>{state.arena={hero:150,box:366,v:0,pushing:false,dir:0};$('push').textContent='持续推动';updateArenaTransforms();};
+function updateArenaTransforms(){
+ let A=state.arena;
+ $('arena-avatar').setAttribute('transform',`translate(${A.hero.toFixed(1)} 0)`);
+ $('arena-box').setAttribute('transform',`translate(${A.box.toFixed(1)} 0)`);
+ setText('arena-v',A.v.toFixed(1)+' m/s');
+}
+arenaValues();updateArenaTransforms();
+
+// Slope: static threshold approximated by μ*normal, dynamic coefficient same value for interactive clarity.
+function slopeValues(){
+ const angle=fv('theta')*Math.PI/180,mu=fv('slope-mu'),m=4,g=10;
+ const along=m*g*Math.sin(angle),normal=m*g*Math.cos(angle);
+ const a=Math.max(0,g*(Math.sin(angle)-mu*Math.cos(angle)));
+ setText('theta-v',fv('theta').toFixed(0)+'°');setText('slope-mu-v',mu.toFixed(2));
+ setText('slope-parallel',along.toFixed(1)+' N');setText('slope-normal',normal.toFixed(1)+' N');
+ setText('slope-a',a.toFixed(2)+' m/s²');setText('slope-status',a>0?'可下滑':'暂时静止');
+ $('ramp-rotate').setAttribute('transform',`translate(160 285) rotate(${-fv('theta')})`);
+ return a;
+}
+['theta','slope-mu'].forEach(id=>$(id).oninput=()=>{slopeValues();state.slope={pos:300,v:0,moving:false};$('slope-drop').textContent='释放物块';updateSlopeTransform()});
+$('slope-drop').onclick=()=>{state.slope.moving=!state.slope.moving;$('slope-drop').textContent=state.slope.moving?'暂停物块':'释放物块';unlock('slope');};
+$('slope-reset').onclick=()=>{state.slope={pos:300,v:0,moving:false};$('slope-drop').textContent='释放物块';updateSlopeTransform();};
+function updateSlopeTransform(){$('slope-block').setAttribute('transform',`translate(${state.slope.pos.toFixed(2)} -21)`)}
+slopeValues();updateSlopeTransform();
+
+// Quiz
+const questions=[
+ {q:'公交车匀速向前运动时，一位乘客突然感到身体向前倾。最可能发生了什么？',opts:['公交车突然刹车','公交车突然加速','乘客突然获得向前的惯性力'],correct:0,why:'刹车时车速减小，乘客身体倾向于保持原来的运动状态。惯性不是一种实际的力。'},
+ {q:'在理想实验中，质量相同的小车，合外力从4 N变成8 N，加速度会如何变化？',opts:['变为一半','变为两倍','保持不变'],correct:1,why:'质量一定，a=F/m，所以加速度与合外力成正比。'},
+ {q:'一个物体正在向右运动，但合外力向左。此刻加速度方向是？',opts:['向右','一定为零','向左'],correct:2,why:'加速度方向与合外力相同，向左。此时若速度仍向右，物体先减速。'},
+ {q:'质量2 kg的小车，受到向右10 N和向左4 N的水平力，忽略其他水平作用，加速度为？',opts:['3 m/s² 向右','7 m/s² 向右','3 m/s² 向左'],correct:0,why:'合外力是10−4=6 N向右，由a=F合/m=6/2=3 m/s²。'},
+ {q:'下列哪一项才是分析“斜面小车突然开始滑动”的正确顺序？',opts:['直接用v=v₀+at算速度','先画受力图并判断摩擦，再求合力与加速度','只要有重力就认为加速度等于g'],correct:1,why:'需要先明确实际受力及摩擦条件，再用牛顿第二定律与运动学公式。'}
+];
+function renderQuiz(){
+ const q=questions[state.quizIndex];
+ state.quizAnswered=false;
+ $('quiz-question').textContent=q.q;$('quiz-options').innerHTML='';
+ q.opts.forEach((s,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+s;b.onclick=()=>choose(i);$('quiz-options').appendChild(b)});
+ $('quiz-next').disabled=true;$('quiz-next').textContent=state.quizIndex===questions.length-1?'完成探险 ✦':'下一题 →';
+ $('quiz-explain').textContent='选择你认为正确的答案吧！';$('quiz-progress').textContent='第'+(state.quizIndex+1)+'题 / 共5题';
+ $('quiz-stars').textContent='★'.repeat(state.quizCorrect)+'☆'.repeat(5-state.quizCorrect);
+}
+function choose(i){
+ if(state.quizAnswered)return;
+ state.quizAnswered=true;
+ const q=questions[state.quizIndex];if(i===q.correct)state.quizCorrect++;
+ [...$('quiz-options').children].forEach((el,j)=>{el.disabled=true;if(j===q.correct)el.classList.add('good');else if(j===i)el.classList.add('bad')});
+ $('quiz-explain').textContent=(i===q.correct?'答对啦！ ':'换个思路也没关系。 ')+q.why;
+ $('quiz-stars').textContent='★'.repeat(state.quizCorrect)+'☆'.repeat(5-state.quizCorrect);
+ $('quiz-next').disabled=false;
+}
+$('quiz-next').onclick=()=>{if(!state.quizAnswered)return;if(state.quizIndex>=questions.length-1){toast('探险完成！你已经掌握核心概念，接下来课堂再练综合题。');go('home')}else{state.quizIndex++;renderQuiz()}};
+$('quiz-again').onclick=()=>{state.quizIndex=0;state.quizCorrect=0;renderQuiz()};
+renderQuiz();
+
+// Keyboard; avoid interfering with sliders and other controls
+window.addEventListener('keydown',ev=>{if(state.page!=='arena'||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+ if(ev.key==='ArrowLeft'||ev.key.toLowerCase()==='a'){held.left=true;ev.preventDefault()}
+ if(ev.key==='ArrowRight'||ev.key.toLowerCase()==='d'){held.right=true;ev.preventDefault()}
+});
+window.addEventListener('keyup',ev=>{if(ev.key==='ArrowLeft'||ev.key.toLowerCase()==='a')held.left=false;if(ev.key==='ArrowRight'||ev.key.toLowerCase()==='d')held.right=false});
+window.addEventListener('blur',()=>{held.left=held.right=false});
+
+let last=0;
+function frame(ts){
+ if(!last)last=ts;
+ const rawdt=Math.min((ts-last)/1000,.045);last=ts;const dt=state.paused?0:rawdt*Number($('speed').value);state.time+=dt;
+ // Bus decelerates uniformly over 1.45s; passenger leans forward relative to bus, then returns.
+ const B=state.bus;
+ if(B.braking){
+  B.elapsed+=dt;B.v=Math.max(0,14-10*B.elapsed);
+  B.lean=(B.elapsed<1.4)?Math.sin(Math.PI*Math.min(1,B.elapsed/1.4))*19:Math.max(0,B.lean-dt*30);
+  if(B.elapsed>=1.75){B.braking=false;B.v=0;B.lean=0;$('bus-status').textContent='列车停下了 · 乘客逐渐站稳。再点“重新发车”'};
+ }
+ if(state.page==='inertia'){
+  $('passenger').setAttribute('transform',`translate(345 194) rotate(${B.lean.toFixed(1)})`);
+  $('bus-v').textContent=B.v.toFixed(1)+' m/s';$('bus-lean').textContent=B.lean>1?'向前倾':'平稳';
+  let dx=-((state.time*B.v*4)%130);
+  $('passing').setAttribute('transform',`translate(${dx.toFixed(1)} 0)`);
+ }
+ // Lab: accelerating cart loops around rail to keep within picture.
+ const A=state.lab,acc=fv('force')/fv('mass');
+ A.v=Math.min(12,A.v+acc*dt);A.x+=A.v*dt*13;
+ if(A.x>480){A.x=0;A.v=0}
+ if(state.page==='lab')$('lab-cart').setAttribute('transform',`translate(${(80+A.x).toFixed(1)} 210)`);
+ if(state.page==='arena'){
+  const M=state.arena;
+  if(held.left)M.hero=Math.max(38,M.hero-140*dt);
+  if(held.right)M.hero=Math.min(670,M.hero+140*dt);
+  const close=M.hero+45>=M.box-40 && M.hero<=M.box;
+  if(M.pushing && close){
+   const v=arenaValues();if(v.a>0){M.v=Math.min(14,M.v+v.a*dt);M.box=Math.min(665,M.box+M.v*dt*17);M.hero=Math.min(620,M.box-58);setText('arena-status','正在加速')}else{M.v=0;setText('arena-status','摩擦挡住了')}
+  }else{M.v=Math.max(0,M.v-3*dt);setText('arena-status',M.pushing?'请靠近箱子':'准备');}
+  updateArenaTransforms();
+ }
+ if(state.page==='slope'&&state.slope.moving){
+  const R=state.slope,a=slopeValues();R.v+=a*dt;R.pos=Math.max(30,R.pos-R.v*dt*16);
+  if(R.pos<=30){R.moving=false;$('slope-drop').textContent='释放物块';}
+  updateSlopeTransform();
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
